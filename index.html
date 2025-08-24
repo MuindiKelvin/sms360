@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS 360 - Kenya's Leading Bulk SMS Provider</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --info-color: #17a2b8;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 25%, #1e5f8e  50%, #0d4f73 75%, #003d5c 100%);
+            color: white;
+            padding: 100px 0;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .btn-custom {
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .service-card, .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .service-card:hover, .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-icon, .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .partner-logo {
+            height: 80px;
+            object-fit: contain;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .partner-logo:hover {
+            opacity: 1;
+        }
+
+        .contact-info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .contact-details h6 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .contact-details p {
+            color: var(--dark-color);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .contact-details small {
+            font-size: 0.8rem;
+        }
+
+        .form-control, .form-control-lg {
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            padding: 0.75rem 1rem;
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+        }
+
+        .form-label {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #contactForm .card-body {
+            padding: 2rem;
+        }
+
+        #contactForm .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .carousel-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+             /* filter: grayscale(100%); */
+            transition: all 0.3s ease;
+        }
+
+        .carousel-item img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+            border-color: var(--primary-color);
+        }
+
+        .partner-carousel {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .partner-carousel .row > div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .partner-carousel p {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+        }
+
+        .service-image, .feature-image, .about-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-color);
+        }
+
+        .pricing-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .pricing-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .pricing-card.popular {
+            transform: scale(1.05);
+            border: 3px solid var(--primary-color);
+            max-width: 340px;
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .popular-badge {
+            background: var(--primary-color);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .pricing-header {
+            text-align: center;
+            padding: 1.5rem 1.5rem 1rem;
+        }
+
+        .pricing-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .pricing-currency {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .pricing-period {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .pricing-description {
+            color: var(--secondary-color);
+            font-size: 0.85rem;
+            margin: 0.8rem 0;
+        }
+
+        .pricing-features {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .pricing-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features li i {
+            color: #28a745;
+            margin-right: 0.6rem;
+            font-size: 0.9rem;
+        }
+
+        .pricing-cta {
+            padding: 0 1.5rem 1.5rem;
+            margin-top: auto;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 10px 0;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .pricing-btn:hover {
+            transform: translateY(-2px);
+        }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-sms me-2"></i>SMS 360
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <a href="#pricing" class="btn btn-primary btn-custom ms-3">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Kenya's Leading Bulk SMS Provider</h1>
+                        <p>Connect with your customers instantly through our reliable, fast, and affordable bulk SMS services. Reach thousands with just one click.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#pricing" class="btn btn-light btn-custom">
+                                <i class="fas fa-rocket me-2"></i>Get Started
+                            </a>
+                            <a href="#contact" class="btn btn-outline-light btn-custom">
+                                <i class="fas fa-phone me-2"></i>Contact Us
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="mt-5 mt-lg-0">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&crop=center" alt="SMS Communication" class="hero-image img-fluid rounded shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted Partners Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted Partners</h2>
+                <p>We work with leading companies and organizations across Kenya</p>
+            </div>
+            
+            <!-- Partner Carousel -->
+            <div id="partnerCarousel" class="carousel slide partner-carousel" data-bs-ride="carousel" data-bs-interval="3000">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row justify-content-center align-items-center">
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/png;base64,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" alt="Safaricom" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">Safaricom</p>
+                            </div>
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/jpeg;base64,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" alt="Airtel" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">Airtel</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="row justify-content-center align-items-center">
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/jpeg;base64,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+8TUwjafISzGZRlWA2gd55Cjo40W5GbF3uTRQ84n+HaVzQk/mPie7uq2NLWRJlpmup9Br1M9qv8A8oJTbIiYNujREeqw0lsfAYopSBWaApvuttRNRlIAeT6qu/wNOFGKCEvRVIWW3UlJHMGkzkdaBkDKfCpxKiNSU4cTuOShzFM8i2ONHKRxp7xQRtpBdcShPMn5U9stJZQEI5dp76wmMlLnGEgK78V0IONudee33s2135pi3HufdfZqpp11Ncl1UqUGUeqFY27fGnFtCGWsJAASOdN0Rl5qSguNKA5ZxsNqc1AKSUnkRiubvej0E29niMUREea21zzM6mR51TzhWrl2DuFc63daUyspWNx+9a167Z4oi1TFvpw1Ks55sUUVslCl+okq9wzVyGtFKUQpC/8AdlP9ralLVsx/tF58E0EC6bdJXC+yLRerMwuSFsiK403uUbkpV4DcgnswK46K6NWLUpudey3JmJwUMp3bZPYf5j+3+dWe1FJSlptJIHJIztTjFtIyFSD/AHRUBqt1rXMWFKyloc19/gKk7LSGm0obASlIwAK2QlKUhKUgJGwAFbUBRRRQFFFFAVjFZooODkVpzdSRnvFJl2/9CgffThRQNRiOJPqfEVopjvSflTxRUTEVawZwY3IrTmOsbSr3pzWvm+Pz6lv/AAin3A7hRwp/SPlSIimMQGRMNpPqNI+CBXVMVR5IOPAU7YHdWakNiYLiuYAHia7It7Y9clXh2UtooNENpbGEJCfcK3oooCiiigKKKKBLKnNRVpS6h8lQyOrYW4P/AIg4rl53i+zmfRPfZS+igQed4vs5n0T32Ued4vs5n0T32UvrGaBD53i+zmfRPfZR53i+zmfRPfZS+igQed4vs5n0T32Ued4vs5n0T32UvooEHneL7OZ9E99lHneL7OZ9E99lL6M0CDzvF9nM+ie+yjzvF9nM+ie+yl9YyKBD53i+zmfRPfZR53i+zmfRPfZS+igQed4vs5n0T32Ued4vs5n0T32UvooEHneL7OZ9E99lY87xfZzPonvtpwooObLyXm0uICwlXLjSUn5HcViutFAUUUUEU1jqVenrrY0uOsNQZTrwluOj1UIbK8g52O3xrjp/Ust6zy9SagUzAtDpC4DRSes6k+qtR3ype2Egdo50a304vUF50310FuXb4slxctDmCnhKCE5B5+lio3M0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" alt="KENHA" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">KENHA</p>
+                            </div>
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/jpeg;base64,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" alt="NTSA" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">NTSA</p>
+                            </div>
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAACUCAMAAABRNbASAAAAnFBMVEX///8AAAD9UQidnZ3/+fX/+/n9SgD9TwD+t6H+o4f5+fn9RgD+dkv9YD38/PwHBwciIiLk5ORjY2OUlJRaWlqBgYHw8PA5OTnJycmmpqYnJyfDw8PW1tZGRkbq6uppaWkRERFSUlK1tbUuLi6JiYn/8ex3d3f+3NP9ajv+zLv+imn9YzT/w6/+f1z+rZf/6N/9WRv/1cj+mnv9WjJeBwF/AAAEzElEQVR4nO2Ya3ebOBBAIWTtBHexsUGAERgwJd5ts920//+/rXlIGoTCw0mqnLNzPySxMgzXoycYBoIgCIIgCIIgCIIgCIIgCIL8j/ljCo1uT1/GufylUe7vzWqMzbev+ty+b+7GWN9pLNz9ZTUqt3nW52b8M+62Xv/Q5/bj3/V44R71uV1nw3jhLhoL9zLudrf5rs/t/nkzzrePu/fTwwQvPx/H+bhOnajLanP5sFtP8zAx2NdP+tzu7yZWiZ/63IzHicJtNO6ZL1OFe9DnZjyPF2715RMfNtYv+ty+XlbrMbQeNh5+/TnKL417pnE/gc7nAgRBfi+ObTvsz+vft6YhKXGmo5bhWvu9ZzXZD/7ptN9Xh/CGNGmVJMlJvtIOo0NNFJPlGcNDYNb41zyWydlZMBehRXmsm3PQWnWhXaHDzGSJuFh8OJqAKlzQKWlRJexC3yAVTGSe3C7KjX2P3WMv5Oi2bdp2PXlgFxYsIt6bEtlpppkbJfA6Pz5Kmc61nVv1moEcu3og11XX9fhVRy/nX3le7XiyTkX+lqbpXRNZ/SYhF7GmgdyRNmXjCbMDBQNm3miW5FREwEGSS4NX5bL6/nHGPga1q5A7zJIrcs/z+C2aNHnv47WaqUFLv/LO24Gcz4OUlQuFWzN0hVw+a7GxCSG2KN+RuilJqcWz1tRj27FJysOYHBUxqjFnB70UUC6ZvxKKi3bdRekJyHlyWCfniME+lLPgkNnL97lNjk0jAvo2c9RyBfgCstwuNVy5cO8mZ4TgzlQpl8KxKcsVvbkmfzuznO2mlLNBn8lfvJXrTXRJrl7IxLK0G8jFb5ODa1ukkqP1pMnYDO7L1Ss3EdezHYGU7UTLovluajmxDpiWQs5ppgyvXl+uLkws5MSqRiPLsgrXWIBSjh7l5D25ZjacXFkurz+U/aRLRthMOVeMGYWc00S7qSRXNspNEjAk318OTEZFt1rtTaXKtV3Z9prYPWZuVkvkwDI1mBA23V1/BUSSc3cguhRyc49I8+XAmIsHcvVs2F5XmJ5cu2P4XQrQrdm7y4U7nptIYVXTffWe1JNrdM5s7YcnmeVn8wk5kTyRw5J6rmxdSa4xPvNlApwKzCXr2hw5RxzXrUEYbxVyBmkqXYisINa7+VFOLeeKtlQl1x7DeVRGmkcFOC/hweYNpVPJiZWgdAZhJjtoc7ljM+D2sEJgiwC93f1v/ihUyMX82Bu4wzB+QhOVq38kPQUCH7sC8C+b5ub8HWwoR8X2UCjCzDOV5BpoPy0snXmOWAfQqptNi+XaDDFfRuAoAnJsjvTkBgOr/wgcVEUcF2Ver5+3yRGSurGnvqEIC1jvQ7nhDkrgnOhxk9w2zxN4QC/UYbwZyAWK5SLNX7O7Ra7fD6WtDvP5E4CQC5S3sytV4mzwomepnBfJt2NhWzHwhdwrB2+nkN9vXIfxordX4KmoeVF1sApqD5+Pmgdwz8tBX6eJ17a9vso6cZUwwV2Ql0veMfXlRo+Fjt0C22xF2wCbFkUURUURpsv3MSHnTwf/blDuVlDuVlDuVj6vXBoW4hSSRLH7lkel98X2E3F2azbO6w6jW4phK17uB7qlGGQ3lDvqluK4CnQ7IQiCIAiCIAiCIAiCIAiCIMhn4T/ANFwdOPWR4QAAAABJRU5ErkJggg==" alt="PWC Consulting" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">PWC Consulting</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <div class="row justify-content-center align-items-center">
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/png;base64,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" alt="Kenya Government" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">Kenya Government</p>
+                            </div>
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="data:image/jpeg;base64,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" alt="KWS" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">KWS Wildlife Service</p>
+                            </div>
+                            <div class="col-4 col-md-2 text-center">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTG2wg4taaAz6U76dPh-fjgzFBwRbiGPiBgYzIbK0HSKYvbXdTJ1Yytp4&s" alt="Partners" class="img-fluid">
+                                <p class="mt-2 fw-semibold text-muted">& Many More</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#partnerCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-primary rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#partnerCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-primary rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#partnerCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                    <button type="button" data-bs-target="#partnerCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#partnerCarousel" data-bs-slide-to="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive SMS solutions tailored to meet your business needs</p>
+            </div>
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=300&fit=crop&crop=center" alt="SMS Services" class="service-image">
+                </div>
+                <div class="col-lg-6 mb-4 d-flex align-items-center">
+                    <div>
+                        <h3 class="mb-3">Professional SMS Solutions</h3>
+                        <p class="lead">Our comprehensive suite of SMS services helps businesses connect with their customers effectively. From bulk messaging to interactive USSD services, we provide reliable, scalable solutions that grow with your business.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-primary mx-auto">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h5 class="card-title">Bulk SMS</h5>
+                            <p class="card-text">Send thousands of messages instantly to your customers with our reliable bulk SMS service. Perfect for marketing campaigns and notifications.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-success mx-auto">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <h5 class="card-title">Two-Way SMS</h5>
+                            <p class="card-text">Enable interactive communication with your customers through our two-way SMS service. Receive replies and manage conversations effectively.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-info mx-auto">
+                                <i class="fas fa-hashtag"></i>
+                            </div>
+                            <h5 class="card-title">Short Code</h5>
+                            <p class="card-text">Get your dedicated short code for easy-to-remember SMS services. Perfect for voting, competitions, and premium SMS services.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-warning mx-auto">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h5 class="card-title">SMS API</h5>
+                            <p class="card-text">Integrate SMS functionality directly into your applications with our robust and well-documented API. Easy integration with comprehensive support.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-danger mx-auto">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h5 class="card-title">USSD Services</h5>
+                            <p class="card-text">Provide interactive menu-driven services through USSD. Perfect for mobile banking, surveys, and information services.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card service-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="service-icon bg-secondary mx-auto">
+                                <i class="fas fa-plus-circle"></i>
+                            </div>
+                            <h5 class="card-title">VAS - Value Added Service</h5>
+                            <p class="card-text">Enhance your communication with premium value-added services including ringback tones, mobile subscriptions, and premium content delivery.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Features & Capabilities</h2>
+                <p>Discover the comprehensive suite of features that make SMS 360 the preferred choice for businesses across Kenya</p>
+            </div>
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4 d-flex align-items-center">
+                    <div>
+                        <h3 class="mb-3">Advanced Features</h3>
+                        <p class="lead">Our platform is built with cutting-edge technology to provide you with the most reliable and feature-rich SMS experience. From real-time analytics to automated systems, we've got you covered.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=300&fit=crop&crop=center" alt="Advanced Features" class="feature-image">
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-success mx-auto">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5 class="card-title">Delivery Reports</h5>
+                            <p class="card-text">Get detailed delivery reports for all your SMS campaigns. Track delivery status, failed messages, and optimize your communication strategy with real-time analytics.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-primary mx-auto">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h5 class="card-title">Automated SMS Allocation</h5>
+                            <p class="card-text">Smart automated allocation system ensures optimal delivery routes and cost efficiency. Our system automatically selects the best network path for each message.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon bg-info mx-auto">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                            <h5 class="card-title">Developer API's</h5>
+                            <p class="card-text">Comprehensive RESTful APIs with detailed documentation. Easy integration with webhooks, real-time callbacks, and SDKs for multiple programming languages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-padding pricing-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Choose Your Plan</h2>
+                <p>Select the perfect SMS package for your business needs</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <!-- Starter Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pricing-card h-100 d-flex flex-column">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Starter</h3>
+                            <div class="pricing-price">
+                                <span class="pricing-currency">KES</span> 0.80
+                            </div>
+                            <p class="pricing-period">per SMS</p>
+                            <p class="pricing-description">Perfect for small businesses getting started with SMS marketing</p>
+                        </div>
+                        <div class="pricing-features flex-grow-1">
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Up to 10,000 SMS/month</li>
+                                <li><i class="fas fa-check-circle"></i> Basic analytics</li>
+                                <li><i class="fas fa-check-circle"></i> Email support</li>
+                                <li><i class="fas fa-check-circle"></i> Contact management</li>
+                                <li><i class="fas fa-check-circle"></i> Single sender ID</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <button class="btn btn-outline-primary pricing-btn">Get Started</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pricing-card popular h-100 d-flex flex-column">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Professional</h3>
+                            <div class="pricing-price">
+                                <span class="pricing-currency">KES</span> 0.65
+                            </div>
+                            <p class="pricing-period">per SMS</p>
+                            <p class="pricing-description">Ideal for growing businesses with higher volume needs</p>
+                        </div>
+                        <div class="pricing-features flex-grow-1">
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Up to 100,000 SMS/month</li>
+                                <li><i class="fas fa-check-circle"></i> Advanced analytics</li>
+                                <li><i class="fas fa-check-circle"></i> Priority support</li>
+                                <li><i class="fas fa-check-circle"></i> Multiple sender IDs</li>
+                                <li><i class="fas fa-check-circle"></i> API access</li>
+                                <li><i class="fas fa-check-circle"></i> Scheduled campaigns</li>
+                                <li><i class="fas fa-check-circle"></i> Custom reports</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <button class="btn btn-primary pricing-btn">Most Popular</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="card pricing-card h-100 d-flex flex-column">
+                        <div class="pricing-header">
+                            <h3 class="pricing-title">Enterprise</h3>
+                            <div class="pricing-price">
+                                <span class="pricing-currency">KES</span> 0.50
+                            </div>
+                            <p class="pricing-period">per SMS</p>
+                            <p class="pricing-description">For large enterprises with high-volume messaging needs</p>
+                        </div>
+                        <div class="pricing-features flex-grow-1">
+                            <ul>
+                                <li><i class="fas fa-check-circle"></i> Unlimited SMS</li>
+                                <li><i class="fas fa-check-circle"></i> Real-time analytics</li>
+                                <li><i class="fas fa-check-circle"></i> Dedicated account manager</li>
+                                <li><i class="fas fa-check-circle"></i> Custom sender IDs</li>
+                                <li><i class="fas fa-check-circle"></i> Full API access</li>
+                                <li><i class="fas fa-check-circle"></i> Advanced automation</li>
+                                <li><i class="fas fa-check-circle"></i> White-label solution</li>
+                                <li><i class="fas fa-check-circle"></i> SLA guarantee</li>
+                            </ul>
+                        </div>
+                        <div class="pricing-cta">
+                            <button class="btn btn-outline-primary pricing-btn">Contact Sales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <p class="lead">All plans include free setup and 24/7 technical support</p>
+                <p class="text-muted">Need a custom solution? <a href="#contact" class="text-primary fw-semibold">Contact our sales team</a> for personalized pricing.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="section-title text-start">
+                        <h2>About SMS 360</h2>
+                        <p>Your trusted partner in SMS communication solutions across Kenya</p>
+                    </div>
+                    <p>SMS 360 is Kenya's leading bulk SMS service provider, dedicated to connecting businesses with their customers through reliable, fast, and affordable messaging solutions. With years of experience in the telecommunications industry, we understand the unique needs of Kenyan businesses.</p>
+                    <p>Our platform serves thousands of businesses, from small startups to large enterprises, providing them with the tools they need to communicate effectively with their customers. We pride ourselves on our 99.9% delivery rate, 24/7 customer support, and innovative features that help businesses grow.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=500&h=400&fit=crop&crop=center" alt="About SMS 360" class="about-image img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team for any inquiries or support</p>
+            </div>
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-lg-8">
+                    <div class="card shadow-lg border-0" style="border-radius: 20px;">
+                        <div class="card-body p-5">
+                            <h3 class="card-title mb-4">Send us a message</h3>
+                            <div id="contactForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label fw-semibold">First Name</label>
+                                        <input type="text" class="form-control form-control-lg" id="firstName" placeholder="John" style="border-radius: 15px; border: 2px solid #e9ecef;">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label fw-semibold">Last Name</label>
+                                        <input type="text" class="form-control form-control-lg" id="lastName" placeholder="Doe" style="border-radius: 15px; border: 2px solid #e9ecef;">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="email" class="form-label fw-semibold">Email</label>
+                                        <input type="email" class="form-control form-control-lg" id="email" placeholder="john@example.com" style="border-radius: 15px; border: 2px solid #e9ecef;">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="phone" class="form-label fw-semibold">Phone</label>
+                                        <input type="tel" class="form-control form-control-lg" id="phone" placeholder="+254 700 123 456" style="border-radius: 15px; border: 2px solid #e9ecef;">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="company" class="form-label fw-semibold">Company</label>
+                                        <input type="text" class="form-control form-control-lg" id="company" placeholder="Your Company Name" style="border-radius: 15px; border: 2px solid #e9ecef;">
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="message" class="form-label fw-semibold">Message</label>
+                                        <textarea class="form-control" id="message" rows="5" placeholder="Tell us about your SMS requirements..." style="border-radius: 15px; border: 2px solid #e9ecef; resize: vertical;"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="button" onclick="submitForm()" class="btn btn-primary btn-lg btn-custom w-100" style="border-radius: 15px; padding: 15px;">
+                                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="col-lg-4">
+                    <div class="contact-info-card">
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h6 class="fw-bold mb-2">Phone</h6>
+                                <p class="mb-1">+254 700 123 456</p>
+                                <p class="mb-2">+254 701 234 567</p>
+                                <small class="text-muted">Call us for immediate support</small>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h6 class="fw-bold mb-2">Email</h6>
+                                <p class="mb-1">support@sms360.co.ke</p>
+                                <p class="mb-2">sales@sms360.co.ke</p>
+                                <small class="text-muted">Email us your questions</small>
+                            </div>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h6 class="fw-bold mb-2">Location</h6>
+                                <p class="mb-1">Nairobi, Kenya</p>
+                                <p class="mb-2">Westlands Business District</p>
+                                <small class="text-muted">Visit our office</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5><i class="fas fa-sms me-2"></i>SMS 360</h5>
+                    <p>Kenya's leading bulk SMS service provider. Connecting businesses with their customers through reliable, fast, and affordable messaging solutions.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-facebook fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-twitter fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-linkedin fa-lg"></i>
+                        </a>
+                        <a href="#" class="text-decoration-none">
+                            <i class="fab fa-instagram fa-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#services">Bulk SMS</a></li>
+                        <li><a href="#services">Two-Way SMS</a></li>
+                        <li><a href="#services">Short Code</a></li>
+                        <li><a href="#services">SMS API</a></li>
+                        <li><a href="#services">USSD Services</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Nairobi, Kenya</li>
+                        <li><i class="fas fa-phone me-2"></i>+254 700 123 456</li>
+                        <li><i class="fas fa-envelope me-2"></i>support@sms360.co.ke</li>
+                        <li><i class="fas fa-clock me-2"></i>24/7 Support</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2025 SMS 360. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active navigation link
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const navHeight = document.querySelector('.navbar').offsetHeight;
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - navHeight - 100;
+                const sectionHeight = section.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Pricing button functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const pricingButtons = document.querySelectorAll('.pricing-btn');
+            
+            pricingButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const planName = this.closest('.pricing-card').querySelector('.pricing-title').textContent;
+                    
+                    if (this.textContent.includes('Contact Sales')) {
+                        // Scroll to contact section
+                        document.getElementById('contact').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        // Pre-fill the message with plan info
+                        setTimeout(() => {
+                            const messageField = document.getElementById('message');
+                            if (messageField) {
+                                messageField.value = `I'm interested in the ${planName} plan. Please contact me with more details.`;
+                            }
+                        }, 500);
+                    } else {
+                        // For other plans, show interest message and scroll to contact
+                        document.getElementById('contact').scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        
+                        setTimeout(() => {
+                            const messageField = document.getElementById('message');
+                            if (messageField) {
+                                messageField.value = `I would like to get started with the ${planName} plan. Please provide me with the next steps.`;
+                            }
+                        }, 500);
+                    }
+                });
+            });
+        });
+        function submitForm() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const company = document.getElementById('company').value;
+            const message = document.getElementById('message').value;
+
+            if (!firstName || !lastName || !email || !message) {
+                alert('Please fill in all required fields (First Name, Last Name, Email, and Message)');
+                return;
+            }
+
+            // Simple email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            // Show success message
+            alert('Thank you for your message! We will get back to you within 24 hours.');
+            
+            // Clear form
+            document.getElementById('firstName').value = '';
+            document.getElementById('lastName').value = '';
+            document.getElementById('email').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('company').value = '';
+            document.getElementById('message').value = '';
+        }
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
